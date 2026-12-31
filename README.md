@@ -18,12 +18,12 @@ JavaScript source.
 
 ## What is in here
 
-| Extension | Site | Ported from | Label |
-| --- | --- | --- | --- |
-| `en_animeheaven` | animeheaven.me | `src/en/animeheaven` | |
-| `en_animesuge` | animesuge.cz | anikoto theme + `src/en/animesuge` | |
-| `en_kickassanime` | kaa.al | `src/en/kickassanime` | |
-| `en_reanime` | reanime.cz | `src/en/reanime` | Not working |
+| Extension | Site | Label |
+| --- | --- | --- |
+| `en_animeheaven` | animeheaven.me |  |
+| `en_animesuge` | animesuge.cz |  |
+| `en_kickassanime` | kaa.al |  |
+| `en_reanime` | reanime.cz | Not working |
 
 ## How each one was checked
 
