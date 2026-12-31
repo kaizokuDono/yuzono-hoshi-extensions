@@ -5,9 +5,7 @@ hand from [Yuzono's](https://github.com/yuzono/anime-repo) Aniyomi Kotlin source
 
 Aniyomi extensions are compiled Android APKs written in Kotlin, so nothing can be
 converted automatically — each one has to be read and rewritten as a Hoshi
-JavaScript source. Everything in this repository was checked against the live
-site: browse, search, details and the episode list all return real data, and the
-stream URLs were resolved to confirm they come back.
+JavaScript source.
 
 ## Using in Hoshi
 
@@ -20,25 +18,51 @@ stream URLs were resolved to confirm they come back.
 
 ## What is in here
 
-| Extension | Site | Ported from |
-| --- | --- | --- |
-| `en_animeheaven` | animeheaven.me | `src/en/animeheaven/AnimeHeaven.kt`, `Filters.kt` |
-| `en_animesuge` | animesuge.cz | `lib-multisrc/anikototheme` + `src/en/animesuge` |
-| `en_kickassanime` | kaa.al | `src/en/kickassanime/KickAssAnime.kt`, `Dto.kt` |
-| `en_reanime` | reanime.cz | `src/en/reanime/ReAnime.kt`, `Dto.kt` |
+| Extension | Site | Ported from | Label |
+| --- | --- | --- | --- |
+| `en_animeheaven` | animeheaven.me | `src/en/animeheaven` | |
+| `en_animesuge` | animesuge.cz | anikoto theme + `src/en/animesuge` | |
+| `en_kickassanime` | kaa.al | `src/en/kickassanime` | |
+| `en_reanime` | reanime.cz | `src/en/reanime` | Not working |
 
-Each `main.js` opens with a comment mapping the Kotlin methods onto Hoshi's, and
-marks the places where the port deliberately differs.
+## How each one was checked
 
-Two limits worth knowing:
+Nothing goes in here on the strength of its code reading correctly. Every
+extension is run against the live site and has to pass each of these:
 
-- **ReAnime** browses, searches and lists episodes, but cannot play them. The
-  video sits behind FlixCloud's WebAssembly + AES encryption, which needs a WASM
-  runtime Hoshi's sandbox does not have, so `streams()` explains that instead of
-  failing silently.
-- **AnimeSuge** decrypts its MegaPlay source list with an AES-256-CBC
-  implementation written out in the extension itself, since the sandbox has no
-  crypto of its own.
+| Stage | What has to happen |
+| --- | --- |
+| browse | both the popular and the latest listing return titles |
+| search | a title the site just listed can be found again by name |
+| filters | the filters are well formed, and a filtered search returns titles |
+| details | a title gives its name and its episodes, first episode first |
+| content | the first, middle and last episode each return a stream list |
+| play | the stream of each of those three really answers |
+| locate | a pasted address resolves to the id the details use |
+
+**ReAnime** passes everything up to `play`. Its video sits behind FlixCloud's
+WebAssembly + AES encryption, which needs a runtime Hoshi's sandbox does not
+have, so the catalogue works and nothing plays. It is labelled for that, and
+`streams()` says the same thing if it is called anyway.
+
+**AnimeSuge** decrypts MegaPlay's source list with an AES-256-CBC implementation
+written out in the extension itself, for the same reason: no crypto in the sandbox.
+
+## Labels
+
+An extension can say how well it works, and Hoshi 0.19.1 and newer show that as
+a label in the list, on the extension's page and next to the titles that use it:
+
+```json
+"status": "broken",
+"statusNote": "You can look up titles and episodes, but no video plays."
+```
+
+`outdated` means the site changed and some things fail; `broken` means what
+people install it for does not work; `obsolete` means it will not be fixed.
+Leave both out when everything works. The label is read from this repository,
+so changing it reaches everybody without an update — `version` only goes up when
+the code does.
 
 ## Repository structure
 
@@ -59,6 +83,7 @@ Two limits worth knowing:
     └── sources/
         └── <id>/
             ├── manifest.json
+            ├── icon.png       # square, 128 px, under 30 kB
             └── main.js
 ```
 

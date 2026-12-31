@@ -82,6 +82,116 @@ async function serversFor(id) {
   return servers;
 }
 
+// ---------------------------------------------------------------------------
+// Filters — Filters.kt
+// ---------------------------------------------------------------------------
+
+// The site takes its filters as one base64-encoded JSON object, so the values
+// here are exactly the names it files each anime under.
+const GENRES = [
+  'Action', 'Adult Cast', 'Adventure', 'Anthropomorphic',
+  'Avant Garde', 'Award Winning', 'Boys Love', 'CGDCT',
+  'Childcare', 'Combat Sports', 'Comedy', 'Crossdressing',
+  'Delinquents', 'Detective', 'Drama', 'Ecchi',
+  'Educational', 'Erotica', 'Fantasy', 'Gag Humor',
+  'Girls Love', 'Gore', 'Gourmet', 'Harem',
+  'High Stakes Game', 'Historical', 'Horror', 'Idols (Female)',
+  'Idols (Male)', 'Isekai', 'Iyashikei', 'Josei',
+  'Kids', 'Love Polygon', 'Magical Sex Shift', 'Mahou Shoujo',
+  'Martial Arts', 'Mecha', 'Medical', 'Military',
+  'Music', 'Mystery', 'Mythology', 'Organized Crime',
+  'Otaku Culture', 'Parody', 'Performing Arts', 'Pets',
+  'Psychological', 'Racing', 'Reincarnation', 'Reverse Harem',
+  'Romance', 'Romantic Subtext', 'Samurai', 'School',
+  'Sci-Fi', 'Seinen', 'Shoujo', 'Shounen',
+  'Showbiz', 'Slice of Life', 'Space', 'Sports',
+  'Strategy Game', 'Super Power', 'Supernatural', 'Survival',
+  'Suspense', 'Team Sports', 'Time Travel', 'Urban Fantasy',
+  'Vampire', 'Video Game', 'Villainess', 'Visual Arts',
+  'Workplace',
+];
+
+const STATUSES = [
+  { value: '', label: 'All' },
+  { value: 'finished', label: 'Finished Airing' },
+  { value: 'airing', label: 'Currently Airing' },
+];
+
+const TYPES = [
+  { value: '', label: 'All' },
+  { value: 'tv', label: 'TV' },
+  { value: 'movie', label: 'Movie' },
+  { value: 'ona', label: 'ONA' },
+  { value: 'ova', label: 'OVA' },
+  { value: 'special', label: 'SPECIAL' },
+  { value: 'tv_special', label: 'TV_SPECIAL' },
+];
+
+// Kotlin builds the year list from the current year back to 1967.
+function yearOptions() {
+  const years = [{ value: '', label: 'All' }];
+  const now = new Date().getFullYear();
+  for (let year = now; year >= 1967; year--) {
+    years.push({ value: String(year), label: String(year) });
+  }
+  return years;
+}
+
+// Standard base64, written out because the sandbox has no btoa().
+const B64_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+
+function base64(text) {
+  // The JSON is sent as UTF-8 bytes, so any non-ASCII character is widened first.
+  const bytes = [];
+  for (const char of unescapeUtf8(text)) bytes.push(char.charCodeAt(0) & 0xff);
+  let out = '';
+  for (let i = 0; i < bytes.length; i += 3) {
+    const b0 = bytes[i];
+    const b1 = bytes[i + 1];
+    const b2 = bytes[i + 2];
+    out += B64_ALPHABET[b0 >> 2];
+    out += B64_ALPHABET[((b0 & 3) << 4) | ((b1 === undefined ? 0 : b1) >> 4)];
+    out += b1 === undefined ? '=' : B64_ALPHABET[((b1 & 15) << 2) | ((b2 === undefined ? 0 : b2) >> 6)];
+    out += b2 === undefined ? '=' : B64_ALPHABET[b2 & 63];
+  }
+  return out;
+}
+
+/** The UTF-8 bytes of a string, one per character. */
+function unescapeUtf8(text) {
+  let out = '';
+  for (let i = 0; i < text.length; i++) {
+    const code = text.charCodeAt(i);
+    if (code < 0x80) {
+      out += text[i];
+    } else if (code < 0x800) {
+      out += String.fromCharCode(0xc0 | (code >> 6), 0x80 | (code & 0x3f));
+    } else {
+      out += String.fromCharCode(
+        0xe0 | (code >> 12),
+        0x80 | ((code >> 6) & 0x3f),
+        0x80 | (code & 0x3f),
+      );
+    }
+  }
+  return out;
+}
+
+/** Kotlin's getSearchParameters(): the chosen filters as base64 JSON, or null. */
+function encodeFilters(chosen) {
+  const payload = {};
+  const genres = chosen.genre || [];
+  if (genres.length) payload.genres = genres;
+  const year = (chosen.year || [])[0];
+  if (year) payload.year = Number(year);
+  const status = (chosen.status || [])[0];
+  if (status) payload.status = status;
+  const type = (chosen.type || [])[0];
+  if (type) payload.type = type;
+  const json = JSON.stringify(payload);
+  return json === '{}' ? null : base64(json);
+}
+
 registerSource({
   browse: async function ({ listing, page }) {
     if (listing === 'popular') {
@@ -99,12 +209,25 @@ registerSource({
     };
   },
 
-  search: async function ({ query, page }) {
+  filters: function () {
+    return [
+      { key: 'genre', title: 'Genre', kind: 'many', options: GENRES },
+      { key: 'year', title: 'Year', kind: 'one', options: yearOptions() },
+      { key: 'status', title: 'Status', kind: 'one', options: STATUSES },
+      { key: 'type', title: 'Type', kind: 'one', options: TYPES },
+    ];
+  },
+
+  search: async function ({ query, page, filters }) {
     var q = (query || '').trim();
+    var encoded = encodeFilters(filters || {});
+
     if (!q) {
       // KickAssAnime.kt getAnimeList(): this one lives at /api/anime, not under
       // /api/show, which answers 404.
-      var pop = await http.get(BASE + '/api/anime', { query: { page: String(page) } });
+      var listQuery = { page: String(page) };
+      if (encoded) listQuery.filters = encoded;
+      var pop = await http.get(BASE + '/api/anime', { query: listQuery });
       var pd = pop.json();
       return {
         entries: (pd.result || []).map(toEntry).filter(Boolean),
@@ -112,7 +235,7 @@ registerSource({
       };
     }
     var resp = await http.post(FSEARCH, {
-      json: { page: page, query: q, filters: null },
+      json: { page: page, query: q, filters: encoded },
       headers: { 'Content-Type': 'application/json' },
     });
     var data = resp.json();

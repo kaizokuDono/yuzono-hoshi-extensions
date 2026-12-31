@@ -277,6 +277,141 @@ async function extractStreams(embedUrl) {
 
 // ---------------------------------------------------------------------------
 
+// ---------------------------------------------------------------------------
+// Filters — anikototheme's Filters.kt
+// ---------------------------------------------------------------------------
+
+// The site asks for a genre by the number it files it under, not by name.
+var GENRES = [
+  { value: '1', label: 'Action' },
+  { value: '2', label: 'Adventure' },
+  { value: '538', label: 'Cars' },
+  { value: '8', label: 'Comedy' },
+  { value: '453', label: 'Dementia' },
+  { value: '119', label: 'Demons' },
+  { value: '62', label: 'Drama' },
+  { value: '214', label: 'Ecchi' },
+  { value: '3', label: 'Fantasy' },
+  { value: '180', label: 'Game' },
+  { value: '215', label: 'Harem' },
+  { value: '70', label: 'Historical' },
+  { value: '222', label: 'Horror' },
+  { value: '74', label: 'Isekai' },
+  { value: '404', label: 'Josei' },
+  { value: '46', label: 'Kids' },
+  { value: '203', label: 'Magic' },
+  { value: '114', label: 'Martial Arts' },
+  { value: '123', label: 'Mecha' },
+  { value: '125', label: 'Military' },
+  { value: '242', label: 'Music' },
+  { value: '57', label: 'Mystery' },
+  { value: '162', label: 'Parody' },
+  { value: '136', label: 'Police' },
+  { value: '73', label: 'Psychological' },
+  { value: '28', label: 'Romance' },
+  { value: '163', label: 'Samurai' },
+  { value: '14', label: 'School' },
+  { value: '12', label: 'Sci-Fi' },
+  { value: '50', label: 'Seinen' },
+  { value: '252', label: 'Shoujo' },
+  { value: '235', label: 'Shoujo Ai' },
+  { value: '15', label: 'Shounen' },
+  { value: '233', label: 'Shounen Ai' },
+  { value: '35', label: 'Slice of Life' },
+  { value: '124', label: 'Space' },
+  { value: '29', label: 'Sports' },
+  { value: '16', label: 'Super Power' },
+  { value: '9', label: 'Supernatural' },
+  { value: '54', label: 'Thriller' },
+  { value: '32', label: 'unknown' },
+  { value: '58', label: 'Vampire' },
+];
+
+var SEASONS = [
+  { value: 'fall', label: 'Fall' },
+  { value: 'summer', label: 'Summer' },
+  { value: 'spring', label: 'Spring' },
+  { value: 'winter', label: 'Winter' },
+];
+
+var TERM_TYPES = [
+  { value: 'Movie', label: 'Movie' },
+  { value: 'TV', label: 'TV' },
+  { value: 'OVA', label: 'OVA' },
+  { value: 'ONA', label: 'ONA' },
+  { value: 'Special', label: 'Special' },
+  { value: 'Music', label: 'Music' },
+];
+
+var STATUSES = [
+  { value: 'finished-airing', label: 'Finished Airing' },
+  { value: 'currently-airing', label: 'Currently Airing' },
+  { value: 'not-yet-aired', label: 'Not Yet Aired' },
+];
+
+var LANGUAGES = [
+  { value: 'sub', label: 'Sub' },
+  { value: 'dub', label: 'Dub' },
+];
+
+var RATINGS = [
+  { value: 'G', label: 'G - All Ages' },
+  { value: 'PG', label: 'PG - Children' },
+  { value: 'PG-13', label: 'PG 13 - Teens 13 and Older' },
+  { value: 'R', label: 'R - 17+, Violence & Profanity' },
+  { value: 'R+', label: 'R+ - Profanity & Mild Nudity' },
+  { value: 'Rx', label: 'Rx - Hentai' },
+];
+
+var SORTS = [
+  { value: 'default', label: 'Default' },
+  { value: 'latest-updated', label: 'Latest Updated' },
+  { value: 'latest-added', label: 'Latest Added' },
+  { value: 'score', label: 'Score' },
+  { value: 'name-az', label: 'Name A-Z' },
+  { value: 'release-date', label: 'Release Date' },
+  { value: 'most-viewed', label: 'Most Viewed' },
+  { value: 'number_of_episodes', label: 'Number of episodes' },
+];
+
+/** Kotlin builds the year list from next year back to 1980. */
+function yearOptions() {
+  var years = [];
+  var now = new Date().getFullYear();
+  for (var year = now + 1; year >= 1980; year--) {
+    years.push({ value: String(year), label: String(year) });
+  }
+  return years;
+}
+
+/**
+ * The query string for the chosen filters. A list filter repeats its name with
+ * brackets — genre[]=1&genre[]=8 — which a flat `query` object cannot hold, so
+ * it is written out by hand.
+ */
+function filterQuery(chosen) {
+  var parts = [];
+  var lists = [
+    ['genre', 'genre'],
+    ['season', 'season'],
+    ['year', 'year'],
+    ['term_type', 'type'],
+    ['status', 'status'],
+    ['language', 'language'],
+    ['rating', 'rating'],
+  ];
+  for (var i = 0; i < lists.length; i++) {
+    var param = lists[i][0];
+    var values = chosen[lists[i][1]] || [];
+    for (var j = 0; j < values.length; j++) {
+      parts.push(encodeURIComponent(param + '[]') + '=' + encodeURIComponent(values[j]));
+    }
+  }
+  var sort = (chosen.sort || [])[0];
+  if (sort) parts.push('sort=' + encodeURIComponent(sort));
+  return parts.join('&');
+}
+
 registerSource({
   browse: async function ({ listing, page }) {
     var path = listing === 'popular' ? '/most-viewed/' : '/latest-updated/';
@@ -290,8 +425,23 @@ registerSource({
   // like the listings do. Kotlin also sends a "vrf" token it works out from the
   // query (AnimeSuge.vrfEncrypt: RC4, base64url, a character shift and rot13);
   // the site does not currently ask for it, so it is left off here.
-  search: async function ({ query, page }) {
-    var resp = await http.get(BASE + '/filter', {
+  filters: function () {
+    return [
+      { key: 'genre', title: 'Genre', kind: 'many', options: GENRES },
+      { key: 'season', title: 'Season', kind: 'many', options: SEASONS },
+      { key: 'year', title: 'Year', kind: 'many', options: yearOptions() },
+      { key: 'type', title: 'Type', kind: 'many', options: TERM_TYPES },
+      { key: 'status', title: 'Status', kind: 'many', options: STATUSES },
+      { key: 'language', title: 'Language', kind: 'many', options: LANGUAGES },
+      { key: 'rating', title: 'Rating', kind: 'many', options: RATINGS },
+      { key: 'sort', title: 'Sort by', kind: 'one', options: SORTS },
+    ];
+  },
+
+  search: async function ({ query, page, filters }) {
+    var extra = filterQuery(filters || {});
+    var url = BASE + '/filter' + (extra ? '?' + extra : '');
+    var resp = await http.get(url, {
       query: { keyword: (query || '').trim(), page: String(page) },
       // A page past the last one answers 404 rather than an empty list.
       allowErrors: true,

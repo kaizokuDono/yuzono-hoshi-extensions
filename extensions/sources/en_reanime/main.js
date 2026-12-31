@@ -36,6 +36,81 @@ function entry(item) {
 // The source
 // ---------------------------------------------------------------------------
 
+// ---------------------------------------------------------------------------
+// Filters — Filters.kt
+// ---------------------------------------------------------------------------
+
+const SORTS = [
+  { value: '', label: 'Relevance' },
+  { value: 'popularity_desc', label: 'Popularity' },
+  { value: 'score_desc', label: 'Score' },
+  { value: 'year_desc', label: 'Year' },
+];
+
+const FORMATS = [
+  { value: '', label: 'Any' },
+  { value: 'TV', label: 'TV' },
+  { value: 'MOVIE', label: 'Movie' },
+  { value: 'SPECIAL', label: 'Special' },
+  { value: 'OVA', label: 'OVA' },
+  { value: 'ONA', label: 'ONA' },
+  { value: 'MUSIC', label: 'Music' },
+];
+
+const STATUSES = [
+  { value: '', label: 'Any' },
+  { value: 'Finished', label: 'Finished' },
+  { value: 'Releasing', label: 'Releasing' },
+  { value: 'Not Yet Released', label: 'Not Yet Released' },
+  { value: 'Cancelled', label: 'Cancelled' },
+];
+
+const SEASONS = [
+  { value: '', label: 'Any' },
+  { value: 'WINTER', label: 'Winter' },
+  { value: 'SPRING', label: 'Spring' },
+  { value: 'SUMMER', label: 'Summer' },
+  { value: 'FALL', label: 'Fall' },
+];
+
+const ORIGINS = [
+  { value: '', label: 'Any' },
+  { value: 'JP', label: 'Japan' },
+  { value: 'KR', label: 'South Korea' },
+  { value: 'CN', label: 'China' },
+  { value: 'TW', label: 'Taiwan' },
+];
+
+const RATINGS = [
+  { value: '', label: 'Any' },
+  { value: 'G', label: 'G' },
+  { value: 'PG', label: 'PG' },
+  { value: 'PG-13', label: 'PG-13' },
+  { value: 'R', label: 'R' },
+  { value: 'R+', label: 'R+' },
+  { value: 'Rx', label: 'Rx' },
+];
+
+// Kotlin sorts these case-insensitively.
+const GENRES = [
+  'Action', 'Action & Adventure', 'Adventure', 'Animation', 'Avant Garde',
+  'Award Winning', 'Boys Love', 'Comedy', 'Drama', 'Ecchi', 'Erotica',
+  'Family', 'Fantasy', 'Girls Love', 'Gourmet', 'Hentai', 'Horror',
+  'Mahou Shoujo', 'Mecha', 'Music', 'Mystery', 'Psychological', 'Romance',
+  'Sci-Fi', 'Sci-Fi & Fantasy', 'Science Fiction', 'Slice of Life', 'Sports',
+  'Supernatural', 'Suspense', 'Thriller',
+];
+
+/** Kotlin builds the year list from this year back to 1977. */
+function yearOptions() {
+  const years = [{ value: '', label: 'Any' }];
+  const now = new Date().getFullYear();
+  for (let year = now; year >= 1977; year--) {
+    years.push({ value: String(year), label: String(year) });
+  }
+  return years;
+}
+
 registerSource({
   browse: async function ({ listing, page }) {
     if (listing === 'popular') {
@@ -70,26 +145,42 @@ registerSource({
     };
   },
 
-  search: async function ({ query, page }) {
-    var limit = 30;
+  filters: function () {
+    return [
+      { key: 'sort', title: 'Sort By', kind: 'one', options: SORTS },
+      { key: 'format', title: 'Format', kind: 'one', options: FORMATS },
+      { key: 'status', title: 'Airing Status', kind: 'one', options: STATUSES },
+      { key: 'season', title: 'Season', kind: 'one', options: SEASONS },
+      { key: 'year', title: 'Year', kind: 'one', options: yearOptions() },
+      { key: 'country', title: 'Origin', kind: 'one', options: ORIGINS },
+      { key: 'rating', title: 'Rating', kind: 'one', options: RATINGS },
+      { key: 'genre', title: 'Genres', kind: 'many', options: GENRES },
+    ];
+  },
+
+  // ReAnime.kt searchRequest(): 36 at a time, with each chosen filter added as
+  // its own query parameter. Several genres go in one comma-separated value.
+  search: async function ({ query, page, filters }) {
+    var chosen = filters || {};
+    var limit = 36;
     var offset = (page - 1) * limit;
-    var response = await http.get(base + '/api/v1/search', {
-      query: { q: query, limit: String(limit), offset: String(offset) },
-    });
-    var body = response.json();
-    var results = body.results || [];
-    var entries = [];
-    for (var i = 0; i < results.length; i++) {
-      var r = results[i];
-      entries.push({
-        id: r.anime_id,
-        type: 'anime',
-        title: titleOf(r.title),
-        cover: coverOf(r.cover_image),
-      });
+    var search = { limit: String(limit), offset: String(offset) };
+    if (query) search.q = query;
+
+    var singles = ['sort', 'format', 'status', 'season', 'year', 'country', 'rating'];
+    for (var i = 0; i < singles.length; i++) {
+      var value = (chosen[singles[i]] || [])[0];
+      if (value) search[singles[i]] = value;
     }
-    var total = body.total || 0;
-    return { entries: entries, hasNextPage: offset + limit < total };
+    var genres = chosen.genre || [];
+    if (genres.length) search.genre = genres.join(',');
+
+    var response = await http.get(api + '/search', { query: search });
+    var body = response.json();
+    return {
+      entries: (body.results || []).map(entry),
+      hasNextPage: offset + limit < (body.total || 0),
+    };
   },
 
   details: async function ({ id }) {

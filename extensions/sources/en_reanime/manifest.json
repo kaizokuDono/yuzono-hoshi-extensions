@@ -9,6 +9,8 @@
     "anime"
   ],
   "description": "Anime catalogue from Re:ANIME (https://reanime.cz). Converted from Yuzono eu.kanade.tachiyomi.animeextension.en.reanime v16.24 with the Hoshi JS implementation from hoshi-extensions. Browse, search and find episodes; streaming is blocked by the site's encryption.",
+  "status": "broken",
+  "statusNote": "You can look up titles and episodes, but no video plays.",
   "author": "kaizokuDono",
   "icon": "R",
   "hosts": [

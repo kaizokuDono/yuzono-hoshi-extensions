@@ -45,7 +45,7 @@
         "adult": true
       },
       "script": "built/en_animesuge.js",
-      "sha256": "507a1965417e8bff9293af795b04955809d9cb792d254fa4c61af5e1cde2f31e"
+      "sha256": "76343f096647f8b9e1053d1ee571acbc9f45e2793b12176fce38711934c3a21c"
     },
     {
       "manifest": {
@@ -72,7 +72,7 @@
         "minRequestIntervalMs": 500
       },
       "script": "built/en_kickassanime.js",
-      "sha256": "23dd71a7ee3e5f0f726b4af854cb009b37c693ba580df0c81d9edcd61ad6d7e0"
+      "sha256": "58717d2b17d2a43275dbe8a6c44ac22616302717da02dcf800f58518e5faddaf"
     },
     {
       "manifest": {
@@ -85,6 +85,8 @@
           "anime"
         ],
         "description": "Anime catalogue from Re:ANIME (https://reanime.cz). Converted from Yuzono eu.kanade.tachiyomi.animeextension.en.reanime v16.24 with the Hoshi JS implementation from hoshi-extensions. Browse, search and find episodes; streaming is blocked by the site's encryption.",
+        "status": "broken",
+        "statusNote": "You can look up titles and episodes, but no video plays.",
         "author": "kaizokuDono",
         "icon": "R",
         "hosts": [
@@ -97,7 +99,7 @@
         "adult": true
       },
       "script": "built/en_reanime.js",
-      "sha256": "1a312fb9137076d9242fb9f99cc787db257231e3846a9ac8e2bfe438d51881f3"
+      "sha256": "25624079a9e4ddf03d1d8325061d4acb3be298c9339c4acefbc7c14cefb75960"
     }
   ]
 }

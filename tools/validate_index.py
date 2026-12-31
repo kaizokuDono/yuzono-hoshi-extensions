@@ -32,6 +32,9 @@ ALLOWED_MANIFEST_KEYS = {
     "minRequestIntervalMs",
     "settings",
     "adult",
+    "content",
+    "status",
+    "statusNote",
 }
 REQUIRED_MANIFEST_KEYS = {
     "id",
@@ -73,6 +76,14 @@ def validate_manifest(m: Any, ctx: str, errors: list[str]) -> None:
 
     if not isinstance(m.get("language"), str) or not m["language"]:
         errors.append(f"{ctx}: language must be a non-empty string")
+
+    status = m.get("status")
+    if status is not None and status not in {"outdated", "broken", "obsolete"}:
+        errors.append(f"{ctx}: status must be outdated, broken or obsolete, got {status!r}")
+    if "statusNote" in m and not isinstance(m["statusNote"], str):
+        errors.append(f"{ctx}: statusNote must be a string")
+    if "statusNote" in m and status is None:
+        errors.append(f"{ctx}: statusNote without a status")
 
     if "languages" in m:
         langs = m["languages"]

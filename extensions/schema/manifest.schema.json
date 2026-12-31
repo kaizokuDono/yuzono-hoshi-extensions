@@ -150,6 +150,18 @@
     "adult": {
       "type": "boolean",
       "description": "Not for children. Only people who switch that on in the settings see it."
+    },
+    "status": {
+      "enum": [
+        "outdated",
+        "broken",
+        "obsolete"
+      ],
+      "description": "How well it works, shown as a label by Hoshi 0.19.1 and newer. Leave it out when everything works. \"outdated\": the site changed and some things fail until the next version. \"broken\": what people install it for does not work, such as playing or reading. \"obsolete\": it will not be fixed."
+    },
+    "statusNote": {
+      "type": "string",
+      "description": "One short sentence saying what does not work, for the people who use it. Without it, Hoshi shows a general sentence."
     }
   }
 }
