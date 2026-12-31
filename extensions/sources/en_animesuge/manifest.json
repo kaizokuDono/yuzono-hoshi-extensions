@@ -1,0 +1,21 @@
+{
+  "$schema": "../../schema/manifest.schema.json",
+  "id": "en_animesuge",
+  "name": "AnimeSuge",
+  "version": 15,
+  "apiVersion": 1,
+  "language": "en",
+  "types": [
+    "anime"
+  ],
+  "description": "Anime from AnimeSuge (https://animesuge.cz). Converted from Yuzono eu.kanade.tachiyomi.animeextension.en.animesuge v15 with a working Hoshi JS implementation, including the MegaPlay stream extractor.",
+  "author": "kaizokuDono",
+  "icon": "A",
+  "hosts": [
+    "animesuge.cz",
+    "cdn.anipixcdn.co",
+    "megaplay.buzz"
+  ],
+  "minRequestIntervalMs": 500,
+  "adult": true
+}

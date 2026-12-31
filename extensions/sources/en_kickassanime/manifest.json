@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schema/manifest.schema.json",
+  "id": "en_kickassanime",
+  "name": "KickAssAnime",
+  "version": 67,
+  "apiVersion": 1,
+  "language": "en",
+  "types": [
+    "anime"
+  ],
+  "description": "Anime from KickAssAnime (https://kaa.al). Converted from Yuzono eu.kanade.tachiyomi.animeextension.en.kickassanime v16.67 with a working Hoshi JS implementation.",
+  "author": "kaizokuDono",
+  "icon": "K",
+  "hosts": [
+    "kaa.al",
+    "kaa.lt",
+    "kaa.to",
+    "hls.krussdomi.com",
+    "krussdomi.com",
+    "bl.krussdomi.com",
+    "subst.krussdomi.com"
+  ],
+  "minRequestIntervalMs": 500
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schema/manifest.schema.json",
+  "id": "en_reanime",
+  "name": "Re:ANIME",
+  "version": 24,
+  "apiVersion": 1,
+  "language": "en",
+  "types": [
+    "anime"
+  ],
+  "description": "Anime catalogue from Re:ANIME (https://reanime.cz). Converted from Yuzono eu.kanade.tachiyomi.animeextension.en.reanime v16.24 with the Hoshi JS implementation from hoshi-extensions. Browse, search and find episodes; streaming is blocked by the site's encryption.",
+  "author": "kaizokuDono",
+  "icon": "R",
+  "hosts": [
+    "reanime.cz",
+    "*.reanime.cz",
+    "s4.anilist.co",
+    "image.tmdb.org"
+  ],
+  "minRequestIntervalMs": 500,
+  "adult": true
+}

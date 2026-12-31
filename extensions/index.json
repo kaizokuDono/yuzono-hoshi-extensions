@@ -1,0 +1,103 @@
+{
+  "name": "Yuzono Anime (Hoshi format)",
+  "extensions": [
+    {
+      "manifest": {
+        "id": "en_animeheaven",
+        "name": "AnimeHeaven",
+        "version": 2,
+        "apiVersion": 1,
+        "language": "en",
+        "types": [
+          "anime"
+        ],
+        "description": "Anime from AnimeHeaven (https://animeheaven.me). Converted from Yuzono eu.kanade.tachiyomi.animeextension.en.animeheaven v16.2 with a working Hoshi JS implementation.",
+        "author": "kaizokuDono",
+        "icon": "A",
+        "hosts": [
+          "animeheaven.me",
+          "*.animeheaven.me"
+        ],
+        "minRequestIntervalMs": 500
+      },
+      "script": "built/en_animeheaven.js",
+      "sha256": "d806ebbf054bd81904fb6a4ba68e8d172fe8a67b8bd58d2cadab492ced5935d2"
+    },
+    {
+      "manifest": {
+        "id": "en_animesuge",
+        "name": "AnimeSuge",
+        "version": 15,
+        "apiVersion": 1,
+        "language": "en",
+        "types": [
+          "anime"
+        ],
+        "description": "Anime from AnimeSuge (https://animesuge.cz). Converted from Yuzono eu.kanade.tachiyomi.animeextension.en.animesuge v15 with a working Hoshi JS implementation, including the MegaPlay stream extractor.",
+        "author": "kaizokuDono",
+        "icon": "A",
+        "hosts": [
+          "animesuge.cz",
+          "cdn.anipixcdn.co",
+          "megaplay.buzz"
+        ],
+        "minRequestIntervalMs": 500,
+        "adult": true
+      },
+      "script": "built/en_animesuge.js",
+      "sha256": "507a1965417e8bff9293af795b04955809d9cb792d254fa4c61af5e1cde2f31e"
+    },
+    {
+      "manifest": {
+        "id": "en_kickassanime",
+        "name": "KickAssAnime",
+        "version": 67,
+        "apiVersion": 1,
+        "language": "en",
+        "types": [
+          "anime"
+        ],
+        "description": "Anime from KickAssAnime (https://kaa.al). Converted from Yuzono eu.kanade.tachiyomi.animeextension.en.kickassanime v16.67 with a working Hoshi JS implementation.",
+        "author": "kaizokuDono",
+        "icon": "K",
+        "hosts": [
+          "kaa.al",
+          "kaa.lt",
+          "kaa.to",
+          "hls.krussdomi.com",
+          "krussdomi.com",
+          "bl.krussdomi.com",
+          "subst.krussdomi.com"
+        ],
+        "minRequestIntervalMs": 500
+      },
+      "script": "built/en_kickassanime.js",
+      "sha256": "23dd71a7ee3e5f0f726b4af854cb009b37c693ba580df0c81d9edcd61ad6d7e0"
+    },
+    {
+      "manifest": {
+        "id": "en_reanime",
+        "name": "Re:ANIME",
+        "version": 24,
+        "apiVersion": 1,
+        "language": "en",
+        "types": [
+          "anime"
+        ],
+        "description": "Anime catalogue from Re:ANIME (https://reanime.cz). Converted from Yuzono eu.kanade.tachiyomi.animeextension.en.reanime v16.24 with the Hoshi JS implementation from hoshi-extensions. Browse, search and find episodes; streaming is blocked by the site's encryption.",
+        "author": "kaizokuDono",
+        "icon": "R",
+        "hosts": [
+          "reanime.cz",
+          "*.reanime.cz",
+          "s4.anilist.co",
+          "image.tmdb.org"
+        ],
+        "minRequestIntervalMs": 500,
+        "adult": true
+      },
+      "script": "built/en_reanime.js",
+      "sha256": "1a312fb9137076d9242fb9f99cc787db257231e3846a9ac8e2bfe438d51881f3"
+    }
+  ]
+}

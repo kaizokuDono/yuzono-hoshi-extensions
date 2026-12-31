@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema/manifest.schema.json",
+  "id": "en_animeheaven",
+  "name": "AnimeHeaven",
+  "version": 2,
+  "apiVersion": 1,
+  "language": "en",
+  "types": [
+    "anime"
+  ],
+  "description": "Anime from AnimeHeaven (https://animeheaven.me). Converted from Yuzono eu.kanade.tachiyomi.animeextension.en.animeheaven v16.2 with a working Hoshi JS implementation.",
+  "author": "kaizokuDono",
+  "icon": "A",
+  "hosts": [
+    "animeheaven.me",
+    "*.animeheaven.me"
+  ],
+  "minRequestIntervalMs": 500
+}
