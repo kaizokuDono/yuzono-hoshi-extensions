@@ -23,6 +23,7 @@ JavaScript source.
 | `en_animeheaven` | animeheaven.me |  |
 | `en_animesuge` | 4gmkc.mysubsplay.com |  |
 | `en_hahomoe` | haho.moe |  |
+| `en_hstream` | hstream.moe |  |
 | `en_kickassanime` | bl.krussdomi.com |  |
 | `en_reanime` | image.tmdb.org | Not working |
 
@@ -49,9 +50,15 @@ have, so the catalogue works and nothing plays. It is labelled for that, and
 **AnimeSuge** decrypts MegaPlay's source list with an AES-256-CBC implementation
 written out in the extension itself, for the same reason: no crypto in the sandbox.
 
-**haho.moe** is the plainest player of the four: an episode page holds an
-iframe, and the iframe holds one `<source>` per quality pointing straight at the
-video file.
+**haho.moe** is the plainest player here: an episode page holds an iframe, and
+the iframe holds one `<source>` per quality pointing straight at the video file.
+
+**hstream.moe** needs two steps. Opening an episode sets a session and an
+XSRF-TOKEN cookie, and the page carries the episode's id in a hidden input;
+posting both to `/player/api` gives the hosts the video sits on and the path to
+it, after which the file is a plain address. The token has to travel as a header
+*and* the session cookie has to go with it, or the site answers "CSRF token
+mismatch".
 
 Hoshi only lets an extension reach the hosts its manifest lists, so each one was
 also run past a check that resolves its covers and streams and compares where

@@ -79,6 +79,34 @@
     },
     {
       "manifest": {
+        "id": "en_hstream",
+        "name": "hstream.moe",
+        "version": 1,
+        "apiVersion": 1,
+        "language": "en",
+        "types": [
+          "anime"
+        ],
+        "description": "hstream.moe (https://hstream.moe)",
+        "author": "kaizokuDono",
+        "icon": "H",
+        "hosts": [
+          "*.ane-h.xyz",
+          "*.hstream.moe",
+          "*.imoto-h.xyz",
+          "*.musume-h.xyz",
+          "*.rorikon-h.xyz",
+          "*.shoujo-h.org",
+          "hstream.moe"
+        ],
+        "minRequestIntervalMs": 500,
+        "adult": true
+      },
+      "script": "built/en_hstream.js",
+      "sha256": "18b5bb2ed7f23a4772a66d3b6f53a041465c96b1ab631f66a558972d53106c54"
+    },
+    {
+      "manifest": {
         "id": "en_kickassanime",
         "name": "KickAssAnime",
         "version": 67,

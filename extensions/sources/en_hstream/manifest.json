@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/manifest.schema.json",
+  "id": "en_hstream",
+  "name": "hstream.moe",
+  "version": 1,
+  "apiVersion": 1,
+  "language": "en",
+  "types": [
+    "anime"
+  ],
+  "description": "hstream.moe (https://hstream.moe)",
+  "author": "kaizokuDono",
+  "icon": "H",
+  "hosts": [
+    "*.ane-h.xyz",
+    "*.hstream.moe",
+    "*.imoto-h.xyz",
+    "*.musume-h.xyz",
+    "*.rorikon-h.xyz",
+    "*.shoujo-h.org",
+    "hstream.moe"
+  ],
+  "minRequestIntervalMs": 500,
+  "adult": true
+}
