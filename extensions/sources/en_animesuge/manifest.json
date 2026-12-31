@@ -12,8 +12,13 @@
   "author": "kaizokuDono",
   "icon": "A",
   "hosts": [
+    "*.anipixcdn.co",
+    "*.mysubsplay.com",
+    "*.nexabloom.top",
+    "4gmkc.mysubsplay.com",
     "animesuge.cz",
     "cdn.anipixcdn.co",
+    "fetch1.nexabloom.top",
     "megaplay.buzz"
   ],
   "minRequestIntervalMs": 500,

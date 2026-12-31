@@ -12,12 +12,14 @@
   "author": "kaizokuDono",
   "icon": "K",
   "hosts": [
+    "*.kaa.al",
+    "*.krussdomi.com",
+    "bl.krussdomi.com",
+    "hls.krussdomi.com",
     "kaa.al",
     "kaa.lt",
     "kaa.to",
-    "hls.krussdomi.com",
     "krussdomi.com",
-    "bl.krussdomi.com",
     "subst.krussdomi.com"
   ],
   "minRequestIntervalMs": 500

@@ -37,8 +37,13 @@
         "author": "kaizokuDono",
         "icon": "A",
         "hosts": [
+          "*.anipixcdn.co",
+          "*.mysubsplay.com",
+          "*.nexabloom.top",
+          "4gmkc.mysubsplay.com",
           "animesuge.cz",
           "cdn.anipixcdn.co",
+          "fetch1.nexabloom.top",
           "megaplay.buzz"
         ],
         "minRequestIntervalMs": 500,
@@ -46,6 +51,31 @@
       },
       "script": "built/en_animesuge.js",
       "sha256": "76343f096647f8b9e1053d1ee571acbc9f45e2793b12176fce38711934c3a21c"
+    },
+    {
+      "manifest": {
+        "id": "en_hahomoe",
+        "name": "haho.moe",
+        "version": 13,
+        "apiVersion": 1,
+        "language": "en",
+        "types": [
+          "anime"
+        ],
+        "description": "haho.moe (https://haho.moe)",
+        "author": "kaizokuDono",
+        "icon": "H",
+        "hosts": [
+          "haho.moe",
+          "*.haho.moe",
+          "*.filegasm.com",
+          "filegasm.com"
+        ],
+        "minRequestIntervalMs": 500,
+        "adult": true
+      },
+      "script": "built/en_hahomoe.js",
+      "sha256": "c62d03abe32c9d5070fce4036b942416469956b9ea767cdee8a55fbfb0763c14"
     },
     {
       "manifest": {
@@ -61,12 +91,14 @@
         "author": "kaizokuDono",
         "icon": "K",
         "hosts": [
+          "*.kaa.al",
+          "*.krussdomi.com",
+          "bl.krussdomi.com",
+          "hls.krussdomi.com",
           "kaa.al",
           "kaa.lt",
           "kaa.to",
-          "hls.krussdomi.com",
           "krussdomi.com",
-          "bl.krussdomi.com",
           "subst.krussdomi.com"
         ],
         "minRequestIntervalMs": 500
@@ -90,10 +122,12 @@
         "author": "kaizokuDono",
         "icon": "R",
         "hosts": [
-          "reanime.cz",
+          "*.anilist.co",
           "*.reanime.cz",
-          "s4.anilist.co",
-          "image.tmdb.org"
+          "*.tmdb.org",
+          "image.tmdb.org",
+          "reanime.cz",
+          "s4.anilist.co"
         ],
         "minRequestIntervalMs": 500,
         "adult": true

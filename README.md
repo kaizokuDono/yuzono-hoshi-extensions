@@ -21,9 +21,10 @@ JavaScript source.
 | Extension | Site | Label |
 | --- | --- | --- |
 | `en_animeheaven` | animeheaven.me |  |
-| `en_animesuge` | animesuge.cz |  |
-| `en_kickassanime` | kaa.al |  |
-| `en_reanime` | reanime.cz | Not working |
+| `en_animesuge` | 4gmkc.mysubsplay.com |  |
+| `en_hahomoe` | haho.moe |  |
+| `en_kickassanime` | bl.krussdomi.com |  |
+| `en_reanime` | image.tmdb.org | Not working |
 
 ## How each one was checked
 
@@ -47,6 +48,15 @@ have, so the catalogue works and nothing plays. It is labelled for that, and
 
 **AnimeSuge** decrypts MegaPlay's source list with an AES-256-CBC implementation
 written out in the extension itself, for the same reason: no crypto in the sandbox.
+
+**haho.moe** is the plainest player of the four: an episode page holds an
+iframe, and the iframe holds one `<source>` per quality pointing straight at the
+video file.
+
+Hoshi only lets an extension reach the hosts its manifest lists, so each one was
+also run past a check that resolves its covers and streams and compares where
+they came from against what it declared. These players hand out a different
+subdomain per request, which is why the manifests list wildcards.
 
 ## Labels
 

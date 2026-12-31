@@ -14,10 +14,12 @@
   "author": "kaizokuDono",
   "icon": "R",
   "hosts": [
-    "reanime.cz",
+    "*.anilist.co",
     "*.reanime.cz",
-    "s4.anilist.co",
-    "image.tmdb.org"
+    "*.tmdb.org",
+    "image.tmdb.org",
+    "reanime.cz",
+    "s4.anilist.co"
   ],
   "minRequestIntervalMs": 500,
   "adult": true

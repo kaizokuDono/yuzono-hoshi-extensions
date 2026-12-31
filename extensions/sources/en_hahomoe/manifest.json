@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schema/manifest.schema.json",
+  "id": "en_hahomoe",
+  "name": "haho.moe",
+  "version": 13,
+  "apiVersion": 1,
+  "language": "en",
+  "types": [
+    "anime"
+  ],
+  "description": "haho.moe (https://haho.moe)",
+  "author": "kaizokuDono",
+  "icon": "H",
+  "hosts": [
+    "haho.moe",
+    "*.haho.moe",
+    "*.filegasm.com",
+    "filegasm.com"
+  ],
+  "minRequestIntervalMs": 500,
+  "adult": true
+}
